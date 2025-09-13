@@ -15,6 +15,8 @@
         <ini name="error_reporting" value="-1" />
         <server name="APP_ENV" value="test" force="true" />
         <server name="SHELL_VERBOSITY" value="-1" />
+        <server name="KERNEL_CLASS" value="App\Kernel" force="true" />
+        <env name="XDEBUG_MODE" value="coverage" force="true" />
     </php>
 
     <testsuites>
@@ -41,4 +43,12 @@
 
     <extensions>
     </extensions>
+
+    <coverage>
+        <report>
+            <html outputDirectory="coverage-html" lowUpperBound="50" highLowerBound="80"/>
+            <text outputFile="coverage.txt" showUncoveredFiles="true"/>
+            <clover outputFile="coverage.xml"/>
+        </report>
+    </coverage>
 </phpunit>
